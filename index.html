@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos Emmanuel E.I.R.L.</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #1e90ff;
+      --primary-dark: #064b9b;
+      --secondary: #ff8c00;
+      --accent: #ffd54f;
+      --support: #4caf50;
+      --text: #152238;
+      --muted: #5f6f85;
+      --bg: #f6f9ff;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(30, 86, 160, 0.14);
+      --radius: 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(6, 75, 155, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 82px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      letter-spacing: 0;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--primary-dark);
+      box-shadow: 0 10px 24px rgba(6, 75, 155, 0.2);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: var(--primary);
+      box-shadow: 0 16px 32px rgba(30, 144, 255, 0.26);
+    }
+
+    .btn-orange {
+      background: var(--secondary);
+      box-shadow: 0 10px 24px rgba(255, 140, 0, 0.22);
+    }
+
+    .btn-orange:hover {
+      background: #e77700;
+      box-shadow: 0 16px 32px rgba(255, 140, 0, 0.28);
+    }
+
+    .btn-green {
+      background: var(--support);
+      box-shadow: 0 10px 24px rgba(76, 175, 80, 0.22);
+    }
+
+    .btn-green:hover {
+      background: #3e9b42;
+      box-shadow: 0 16px 32px rgba(76, 175, 80, 0.3);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(246, 249, 255, 0.98) 0%, rgba(246, 249, 255, 0.86) 42%, rgba(246, 249, 255, 0.3) 100%),
+        url("hero.jpg") center right / cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.28;
+    }
+
+    .hero-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 610px;
+      padding: 86px 0;
+    }
+
+    .hero-text {
+      max-width: 570px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.4);
+      color: #8a5a00;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      color: var(--primary-dark);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.02;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 460px;
+      margin-bottom: 30px;
+      color: #314057;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      color: var(--primary-dark);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(30, 144, 255, 0.12);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 54px rgba(30, 86, 160, 0.2);
+    }
+
+    .product-image {
+      height: 230px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(30, 144, 255, 0.14), rgba(255, 213, 79, 0.18));
+    }
+
+    .product-image img {
+      height: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      margin-bottom: 20px;
+      color: var(--secondary);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .product-info .btn {
+      width: 100%;
+      margin-top: auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: var(--primary);
+      box-shadow: 0 10px 20px rgba(30, 144, 255, 0.18);
+    }
+
+    .benefits {
+      background: var(--white);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .benefit-card {
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: #f7fbff;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(30, 86, 160, 0.08);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      background: #fff8df;
+    }
+
+    .benefit-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), #fff1a6);
+      font-size: 2rem;
+      box-shadow: 0 10px 22px rgba(255, 213, 79, 0.3);
+    }
+
+    .benefit-card h3 {
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cta {
+      padding: 78px 0;
+    }
+
+    .cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 48px;
+      border-radius: 30px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      box-shadow: 0 22px 52px rgba(6, 75, 155, 0.24);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      max-width: 520px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.08rem;
+    }
+
+    .footer {
+      padding: 44px 0;
+      background: #e9eef6;
+      color: #35465d;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .footer h3 {
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .footer p {
+      margin-bottom: 7px;
+      color: #4f6076;
+    }
+
+    .copyright {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(53, 70, 93, 0.14);
+      color: #66758a;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding-bottom: 8px;
+      }
+
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(246, 249, 255, 0.98) 0%, rgba(246, 249, 255, 0.82) 58%, rgba(246, 249, 255, 0.7) 100%),
+          url("hero.jpg") center / cover no-repeat;
+      }
+
+      .hero-content {
+        min-height: 540px;
+      }
+
+      .products-grid,
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .nav .btn {
+        width: 100%;
+      }
+
+      .nav-links {
+        font-size: 0.9rem;
+      }
+
+      .hero-content {
+        min-height: 500px;
+        padding: 66px 0;
+        text-align: center;
+      }
+
+      .hero-text,
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .products-grid,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 210px;
+      }
+
+      .cta {
+        padding: 58px 0;
+      }
+
+      .cta-box {
+        padding: 32px 22px;
+        border-radius: 24px;
+        text-align: center;
+      }
+
+      .cta-box .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Productos Emmanuel E.I.R.L.">
+          <img src="logo.png" alt="Logo de Productos Emmanuel E.I.R.L.">
+          <span>Productos Emmanuel E.I.R.L.</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#productos">Productos</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <a class="btn" href="#productos">Comprar ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="badge">Juguetes, juegos y sonrisas</span>
+          <h1>Diversión para toda la familia</h1>
+          <p>Juegos de mesa y juguetes al mejor precio</p>
+          <a class="btn btn-orange" href="#productos">Ver productos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestros productos</h2>
+          <p>Encuentra juegos resistentes, coloridos y perfectos para compartir en casa.</p>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod1.jpg" alt="Fulbito de madera">
+            </div>
+            <div class="product-info">
+              <h3>Fulbito de madera</h3>
+              <p class="price">S/ 80.00</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod2.jpg" alt="Fulbito de madera mejorado">
+            </div>
+            <div class="product-info">
+              <h3>Fulbito de madera (mejorado)</h3>
+              <p class="price">S/ 90.00</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod3.jpg" alt="Juego 3 en 1 con ludo y damas">
+            </div>
+            <div class="product-info">
+              <h3>Juego 3 en 1 (ludo, damas)</h3>
+              <p class="price">S/ 100.00</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod4.jpg" alt="Fulbito de plástico">
+            </div>
+            <div class="product-info">
+              <h3>Fulbito de plástico</h3>
+              <p class="price">S/ 70.00</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod5.jpg" alt="Juego 4 en 1 con ludo damas y ajedrez">
+            </div>
+            <div class="product-info">
+              <h3>Juego 4 en 1 (ludo, damas, ajedrez)</h3>
+              <p class="price">S/ 90.00</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="prod6.jpg" alt="Caja de ludo y damas">
+            </div>
+            <div class="product-info">
+              <h3>Caja de ludo y damas</h3>
+              <p class="price">S/ 3.50</p>
+              <a class="btn" href="#contacto">Consultar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits">
+      <div class="container">
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">🚚</span>
+            <h3>Envíos a todo Perú</h3>
+            <p>Despachos seguros para que tus juegos lleguen a tiempo.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">🧩</span>
+            <h3>Juegos de calidad</h3>
+            <p>Productos pensados para horas de diversión en familia.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">💰</span>
+            <h3>Precios accesibles</h3>
+            <p>Opciones para jugar, regalar y compartir sin gastar de más.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">🤝</span>
+            <h3>Atención personalizada</h3>
+            <p>Te ayudamos a elegir el juego ideal para cada ocasión.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>¿Listo para jugar?</h2>
+            <p>Escríbenos y consulta disponibilidad, precios y envíos para tu próximo juego favorito.</p>
+          </div>
+          <a class="btn btn-green" href="https://wa.me/" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Productos Emmanuel E.I.R.L.</h3>
+          <p>Juguetes y juegos de mesa para toda la familia.</p>
+          <p>Ubicación: Rímac, Lima</p>
+        </div>
+
+        <div>
+          <h3>Teléfonos</h3>
+          <p>+51 999 999 999</p>
+          <p>+51 988 888 888</p>
+        </div>
+
+        <div>
+          <h3>Email</h3>
+          <p>contacto@productosemmanuel.com</p>
+          <p>ventas@productosemmanuel.com</p>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 Productos Emmanuel E.I.R.L. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
